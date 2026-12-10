@@ -33,8 +33,11 @@ export function ProximityManager() {
     let nearest: NearestInteraction | null = null;
     let minDistance = Infinity;
 
+    // Note: for...of (not forEach) so TypeScript tracks the assignments to
+    // `nearest` here; inside a callback it would narrow `nearest` to null.
+
     // Check proximity to NPCs
-    npcs.forEach((npc) => {
+    for (const npc of npcs) {
       const distance = Math.sqrt(
         Math.pow(position.x - npc.x, 2) + Math.pow(position.y - npc.y, 2)
       );
@@ -45,10 +48,10 @@ export function ProximityManager() {
           nearest = { type: "conversation" as InteractionType, target: npc, distance };
         }
       }
-    });
+    }
 
     // Check proximity to buildings
-    buildings.forEach((building) => {
+    for (const building of buildings) {
       const distance = Math.sqrt(
         Math.pow(position.x - building.x, 2) + Math.pow(position.y - building.y, 2)
       );
@@ -61,7 +64,7 @@ export function ProximityManager() {
           nearest = { type: "exercise" as InteractionType, target: building, distance };
         }
       }
-    });
+    }
 
     nearestRef.current = nearest;
 
